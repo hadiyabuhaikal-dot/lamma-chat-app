@@ -42,7 +42,7 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname === '/api/events' && req.method === 'GET') {
       const room = url.searchParams.get('room');
-      const person = personOf(Object.fromEntries(url.searchParams));
+      const person = personOf(Object.fromEntries(url.searchParams))
       if (!person || !data.rooms.some(r => r.id === room)) return send(res, 404, { error: 'الغرفة غير موجودة' });
       res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'Connection': 'keep-alive' });
       res.write(': connected\n\n');
@@ -80,7 +80,7 @@ const server = http.createServer(async (req, res) => {
     const file = files[url.pathname];
     if (req.method === 'GET' && file) {
       res.writeHead(200, { 'Content-Type': file[1] + '; charset=utf-8' });
-      return fs.createReadStream(path.join(root, 'public', file[0])).pipe(res);
+      return fs.createReadStream(path.join(root, file[0])).pipe(res);
     }
     send(res, 404, { error: 'غير موجود' });
   } catch { if (!res.headersSent && !res.destroyed) send(res, 400, { error: 'تعذر إتمام الطلب' }); }
