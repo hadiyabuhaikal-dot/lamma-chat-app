@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لَمّة | مساحة الدردشة</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brandmark"><svg viewBox="0 0 40 40" fill="none"><path d="M8 10h17a8 8 0 0 1 8 8v3a8 8 0 0 1-8 8h-7l-8 5v-7a8 8 0 0 1-4-7v-3a7 7 0 0 1 2-7Z" fill="currentColor"/><circle cx="15" cy="19" r="2" fill="#fff"/><circle cx="21" cy="19" r="2" fill="#fff"/><circle cx="27" cy="19" r="2" fill="#fff"/></svg></div><div><strong>لَمّة</strong><small>مساحة الدردشة</small></div></div>
+    <div class="side-label">مساحاتك <span id="roomCount">١</span></div>
+    <nav id="rooms"></nav>
+    <button class="new-room" id="newRoom"><span>＋</span> إنشاء غرفة</button>
+    <button class="join-room" id="joinRoom"><span>↪</span> الانضمام برمز</button>
+    <div class="profile"><div class="avatar" id="myAvatar">م</div><div class="profile-text"><strong id="myName">مستخدم</strong><small><i></i> متصل الآن</small></div><button class="icon-btn" id="editName" title="تعديل الاسم" aria-label="تعديل الاسم">✎</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu" id="menu" aria-label="القائمة">☰</button>
+      <div class="room-icon">#</div><div class="heading"><h1 id="roomName">الساحة العامة</h1><p id="online">جارٍ الاتصال</p></div>
+      <button class="invite" id="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m10 13 4-4m-6 6-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 3 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" transform="translate(2 1)"/></svg><span>دعوة صديق</span></button>
+    </header>
+    <section class="timeline" id="timeline" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <div class="art">
+          <svg viewBox="0 0 280 150" aria-hidden="true">
+            <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#8063ed"/><stop offset="1" stop-color="#6340ce"/></linearGradient></defs>
+            <ellipse cx="139" cy="134" rx="88" ry="8" fill="#ddd5f8"/>
+            <circle cx="141" cy="73" r="57" fill="#ebe4ff"/>
+            <path d="M71 39h76a15 15 0 0 1 15 15v29a15 15 0 0 1-15 15h-43l-20 15V98H71a15 15 0 0 1-15-15V54a15 15 0 0 1 15-15Z" fill="url(#g)"/>
+            <g fill="#fff"><circle cx="88" cy="69" r="5"/><circle cx="109" cy="69" r="5"/><circle cx="130" cy="69" r="5"/></g>
+            <path d="M159 76h45a13 13 0 0 1 13 13v17a13 13 0 0 1-13 13h-8v12l-17-12h-20a13 13 0 0 1-13-13V89a13 13 0 0 1 13-13Z" fill="#b9a5ff" stroke="#fff" stroke-width="3"/>
+            <path d="m161 96 34 0m-34 9h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            <path d="m215 33 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#8c70eb"/><circle cx="56" cy="113" r="4" fill="#b4a1f5"/><circle cx="190" cy="26" r="3" fill="#b4a1f5"/>
+          </svg>
+        </div>
+        <div class="eyebrow"><span></span> أهلاً بك في لَمّة <span></span></div>
+        <h2>ابدأ أول محادثة</h2>
+        <p>هذه مساحتك للدردشة مع الأصدقاء.<br>أرسل دعوة أو اكتب رسالة لبدء الحديث.</p>
+        <button class="welcome-invite" id="welcomeInvite">دعوة صديق <span>←</span></button>
+      </div>
+      <div id="messages"></div>
+    </section>
+    <footer class="composer-area">
+      <form class="composer" id="composer">
+        <textarea id="text" rows="1" maxlength="2000" placeholder="اكتب رسالتك هنا..." aria-label="رسالتك"></textarea>
+        <div class="compose-tools"><span class="hint">Enter للإرسال · Shift + Enter لسطر جديد</span><button class="send" type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m21 3-7 18-4-8-8-4 19-6Z"/><path d="m10 13 11-10"/></svg><span>إرسال</span></button></div>
+      </form>
+      <div class="footnote"><i></i> <span id="connection">متصل بمساحة لَمّة</span></div>
+    </footer>
+  </main>
+</div>
+<dialog id="dialog"><form id="dialogForm"><h2 id="dialogTitle"></h2><p id="dialogDesc"></p><input id="dialogInput" maxlength="40" autocomplete="off"><div class="dialog-actions"><button class="send" id="confirm" type="submit">تأكيد</button><button class="cancel" id="cancel" type="button">إلغاء</button></div><p class="error" id="error"></p></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>
